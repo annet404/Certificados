@@ -1,0 +1,593 @@
+/* ─────────────────────────────────────────
+   VARIABLES
+───────────────────────────────────────── */
+:root {
+  --blush:       #F2E0DA;
+  --sage:        #D6E5DC;
+  --sky:         #D8E8F0;
+  --lavender:    #E4DFF0;
+  --sand:        #EDE3D3;
+  --warm-white:  #FDFAF7;
+  --ink:         #3B3530;
+  --ink-light:   #6B625A;
+  --ink-faint:   #A89E95;
+  --accent:      #C4A882;
+  --accent-deep: #8B7355;
+  --border:      rgba(180, 160, 130, 0.25);
+}
+
+/* ─────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #F7EEE8 0%, #EDE8F2 35%, #E5EEE8 65%, #EAF0F5 100%);
+  font-family: 'Jost', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  gap: 48px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Ambient blobs */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #F2C4B8, #E8D4F0);
+  top: -120px;
+  left: -100px;
+}
+body::after {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #B8D8C4, #C4D4F0);
+  bottom: -150px;
+  right: -100px;
+}
+
+/* ─────────────────────────────────────────
+   PANEL LATERAL
+───────────────────────────────────────── */
+.panel {
+  position: relative;
+  z-index: 10;
+  background: rgba(253, 250, 247, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  padding: 36px 28px;
+  width: 280px;
+  min-width: 280px;
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.9),
+    0 20px 60px rgba(100, 80, 60, 0.12),
+    0 4px 20px rgba(100, 80, 60, 0.06);
+  animation: fadeUp 0.5s ease both;
+}
+
+.panel-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.panel-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.panel-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* ─────────────────────────────────────────
+   FORM FIELDS
+───────────────────────────────────────── */
+.field-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  background: rgba(237, 227, 211, 0.35);
+  border: 1px solid rgba(180, 160, 130, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--ink);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: var(--ink-faint);
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(196, 168, 130, 0.15);
+}
+
+/* ─────────────────────────────────────────
+   LOGO UPLOAD
+───────────────────────────────────────── */
+.logo-upload-area {
+  width: 100%;
+  background: rgba(237, 227, 211, 0.35);
+  border: 1.5px dashed rgba(180, 160, 130, 0.4);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-upload-area:hover {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.logo-upload-area input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-placeholder {
+  color: var(--ink-faint);
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+#logoPreview {
+  max-height: 52px;
+  max-width: 100%;
+  object-fit: contain;
+  display: none;
+}
+
+/* ─────────────────────────────────────────
+   DIVIDER
+───────────────────────────────────────── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 22px 0;
+}
+
+/* ─────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  background: var(--ink);
+  border: none;
+  border-radius: 12px;
+  color: var(--warm-white);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(59, 53, 48, 0.25);
+}
+
+.btn-primary:hover {
+  background: #2a2520;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(59, 53, 48, 0.3);
+}
+
+.btn-secondary {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px;
+  background: transparent;
+  border: 1px solid rgba(180, 160, 130, 0.4);
+  border-radius: 12px;
+  color: var(--ink-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: rgba(237, 227, 211, 0.5);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* ─────────────────────────────────────────
+   CERT STAGE (contenedor externo)
+───────────────────────────────────────── */
+.cert-stage {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 760px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.cert-stage::before {
+  content: '';
+  position: absolute;
+  inset: 24px;
+  background: radial-gradient(ellipse, rgba(196, 168, 130, 0.18), transparent 70%);
+  border-radius: 28px;
+  filter: blur(20px);
+  z-index: -1;
+}
+
+/* ─────────────────────────────────────────
+   CERTIFICADO
+───────────────────────────────────────── */
+.cert {
+  width: 100%;
+  aspect-ratio: 1.414 / 1;
+  background: var(--warm-white);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1),
+    0 32px 80px rgba(100, 80, 60, 0.16),
+    0 8px 24px rgba(100, 80, 60, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+/* Washes de color en las esquinas */
+.cert-wash-tl {
+  position: absolute;
+  top: 0; left: 0;
+  width: 220px; height: 200px;
+  background: radial-gradient(ellipse at 0% 0%, rgba(242, 224, 218, 0.7), transparent 70%);
+}
+
+.cert-wash-br {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 240px; height: 220px;
+  background: radial-gradient(ellipse at 100% 100%, rgba(214, 229, 220, 0.65), transparent 70%);
+}
+
+.cert-wash-tr {
+  position: absolute;
+  top: 0; right: 0;
+  width: 180px; height: 180px;
+  background: radial-gradient(ellipse at 100% 0%, rgba(216, 232, 240, 0.5), transparent 70%);
+}
+
+/* Marco decorativo */
+.cert-frame {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(196, 168, 130, 0.35);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.cert-frame::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 0.5px solid rgba(196, 168, 130, 0.2);
+  border-radius: 8px;
+}
+
+/* ─────────────────────────────────────────
+   CERT BODY — grid de 3 zonas fijas
+   header: org + regla
+   main:   título + nombre + curso
+   footer: fecha / sello / firma
+───────────────────────────────────────── */
+.cert-body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 28px 52px 28px;
+  text-align: center;
+  gap: 0;
+}
+
+/* ── ZONA 1: header ── */
+.cert-header-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.cert-org-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  padding-bottom: 10px;
+}
+
+.cert-logo-wrap {
+  width: 42px; height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cert-logo-wrap img {
+  max-width: 42px;
+  max-height: 42px;
+  object-fit: contain;
+  display: none;
+}
+
+.cert-org-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cert-org-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.cert-org-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+
+/* ── ZONA 2: contenido central — centrado verticalmente ── */
+.cert-main-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* ── ZONA 3: footer siempre al fondo ── */
+.cert-footer-zone {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 12px;
+}
+
+/* ── Líneas decorativas ── */
+.cert-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196,168,130,0.5) 25%, rgba(196,168,130,0.5) 75%, transparent);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.cert-rule-short {
+  width: 38%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196,168,130,0.4), transparent);
+  margin: 8px 0;
+  flex-shrink: 0;
+}
+
+/* ── Textos del área central ── */
+.cert-eyebrow {
+  font-size: 0.53rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+
+.cert-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.cert-presents {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+}
+
+.cert-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--accent-deep);
+  line-height: 1.15;
+}
+
+.cert-copy {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 6px;
+}
+
+.cert-course {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.cert-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  max-width: 65%;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+
+/* ── Footer: fecha ── */
+.cert-date-blk { text-align: left; }
+
+.cert-date-label {
+  font-size: 0.48rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 3px;
+}
+
+.cert-date-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+/* ── Footer: sello ── */
+.cert-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.seal-ring {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,168,130,0.5);
+  background: linear-gradient(135deg, rgba(242,224,218,0.6), rgba(214,229,220,0.6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 4px rgba(196,168,130,0.1);
+}
+
+.seal-label {
+  font-size: 0.4rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ── Footer: firma ── */
+.cert-sig { text-align: center; }
+
+.sig-line {
+  width: 110px;
+  height: 1px;
+  background: rgba(196,168,130,0.5);
+  margin: 0 auto 4px;
+}
+
+.sig-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.sig-label {
+  font-size: 0.46rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ─────────────────────────────────────────
+   PRINT
+───────────────────────────────────────── */
+@media print {
+  body { background: white; padding: 0; gap: 0; }
+  .panel { display: none; }
+  .cert-stage { max-width: none; width: 100%; }
+  .cert { border-radius: 0; box-shadow: none; }
+}
+
+/* ─────────────────────────────────────────
+   ANIMACIONES
+───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

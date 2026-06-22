@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Certificados</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- PANEL LATERAL -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-eyebrow">✦ Generador</div>
+      <div class="panel-title">Datos del<br>Certificado</div>
+    </div>
+
+    <div class="field-group">
+      <label for="studentName">Nombre del Alumno</label>
+      <input type="text" id="studentName" placeholder="Ej. Juan Pérez">
+    </div>
+
+    <div class="field-group">
+      <label for="courseName">Nombre del Curso</label>
+      <input type="text" id="courseName" placeholder="Ej. Programación Web Full Stack">
+    </div>
+
+    <div class="field-group">
+      <label for="orgName">Organización</label>
+      <input type="text" id="orgName" placeholder="Ej. Academia Digital">
+    </div>
+
+    <div class="field-group">
+      <label for="instructorName">Instructor / Firmante</label>
+      <input type="text" id="instructorName" placeholder="Ej. Dra. María López">
+    </div>
+
+    <div class="field-group">
+      <label for="issueDate">Fecha de Emisión</label>
+      <input type="date" id="issueDate">
+    </div>
+
+    <div class="field-group">
+      <label>Logo de la Organización</label>
+      <div class="logo-upload-area" id="logoArea">
+        <input type="file" accept="image/*" id="logoInput">
+        <div class="logo-placeholder" id="logoPlaceholder">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span>Subir logo</span>
+        </div>
+        <img id="logoPreview" alt="Logo">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="btn-primary" id="btnUpdate">Actualizar certificado</button>
+    <button class="btn-secondary" id="btnPrint">⎙ &nbsp;Imprimir / PDF</button>
+  </div>
+
+  <!-- CERTIFICADO -->
+  <div class="cert-stage">
+    <div class="cert">
+      <div class="cert-wash-tl"></div>
+      <div class="cert-wash-br"></div>
+      <div class="cert-wash-tr"></div>
+      <div class="cert-frame"></div>
+
+      <div class="cert-body">
+
+        <!-- ZONA 1: Header -->
+        <div class="cert-header-zone">
+          <div class="cert-org-row">
+            <div class="cert-logo-wrap">
+              <img id="certLogo" src="" alt="Logo">
+            </div>
+            <div class="cert-org-info">
+              <span class="cert-org-label">Presentado por</span>
+              <span class="cert-org-name" id="certOrgName">Nombre de la Organización</span>
+            </div>
+          </div>
+          <div class="cert-rule"></div>
+        </div>
+
+        <!-- ZONA 2: Contenido central -->
+        <div class="cert-main-zone">
+          <div class="cert-eyebrow">Reconocimiento oficial</div>
+          <div class="cert-title">Certificado</div>
+          <div class="cert-rule-short"></div>
+          <div class="cert-presents">Se otorga con honor a:</div>
+          <div class="cert-name" id="certStudentName">Nombre del Alumno</div>
+          <div class="cert-rule-short"></div>
+          <div class="cert-copy">Por completar exitosamente el curso de</div>
+          <div class="cert-course" id="certCourseName">Nombre del Curso</div>
+          <div class="cert-tagline">
+            En reconocimiento a su dedicación, esfuerzo y excelencia académica demostrada a lo largo de toda la formación.
+          </div>
+        </div>
+
+        <!-- ZONA 3: Footer -->
+        <div class="cert-footer-zone">
+          <div class="cert-date-blk">
+            <span class="cert-date-label">Fecha de emisión</span>
+            <span class="cert-date-val" id="certDate">—</span>
+          </div>
+          <div class="cert-seal">
+            <div class="seal-ring">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4A882" stroke-width="1.2">
+                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+              </svg>
+            </div>
+            <span class="seal-label">Certificado</span>
+          </div>
+          <div class="cert-sig">
+            <div class="sig-line"></div>
+            <div class="sig-name" id="certInstructor">—</div>
+            <div class="sig-label">Firma del Instructor</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
